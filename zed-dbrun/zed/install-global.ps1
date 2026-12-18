@@ -70,7 +70,7 @@ function Merge-KeymapFile {
 
     $source = Get-Content -Raw -Path $SourcePath | ConvertFrom-Json
     if (-not (Test-Path $TargetPath)) {
-        $source | ConvertTo-Json -Depth 20 | Set-Content -Path $TargetPath -Encoding UTF8
+        Write-Utf8NoBom -Path $TargetPath -Content (($source | ConvertTo-Json -Depth 20) + "`n")
         Write-Host "Created $TargetPath"
         return
     }
@@ -128,4 +128,4 @@ Write-Host ""
 Merge-KeymapFile -SourcePath $keymapSource -TargetPath $keymapTarget
 Write-Host ""
 Write-Host "Done. Restart Zed (or reopen) to pick up global tasks/keymap."
-Write-Host "Make sure 'dbrun' is on your PATH (run: npm link   in the repo root)."
+Write-Host "Tasks call node directly; ensure node is on PATH and 'npm install' was run in the repo root."

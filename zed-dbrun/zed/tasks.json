@@ -9,7 +9,10 @@
     "reveal": "always",
     "hide": "never",
     "save": "current",
-    "shell": "system",
+    "shell": {
+      "program": "powershell.exe",
+      "args": ["-NoProfile", "-Command"]
+    },
     "show_summary": true,
     "show_command": true
   },
@@ -23,7 +26,10 @@
     "reveal": "always",
     "hide": "never",
     "save": "current",
-    "shell": "system",
+    "shell": {
+      "program": "powershell.exe",
+      "args": ["-NoProfile", "-Command"]
+    },
     "show_summary": true,
     "show_command": true
   },
@@ -37,7 +43,10 @@
     "reveal": "always",
     "hide": "never",
     "save": "current",
-    "shell": "system",
+    "shell": {
+      "program": "powershell.exe",
+      "args": ["-NoProfile", "-Command"]
+    },
     "show_summary": true,
     "show_command": true
   },
@@ -51,7 +60,10 @@
     "reveal": "always",
     "hide": "never",
     "save": "current",
-    "shell": "system",
+    "shell": {
+      "program": "powershell.exe",
+      "args": ["-NoProfile", "-Command"]
+    },
     "show_summary": true,
     "show_command": true
   },
@@ -65,7 +77,10 @@
     "reveal": "always",
     "hide": "never",
     "save": "current",
-    "shell": "system",
+    "shell": {
+      "program": "powershell.exe",
+      "args": ["-NoProfile", "-Command"]
+    },
     "show_summary": true,
     "show_command": true
   },
@@ -79,7 +94,10 @@
     "reveal": "always",
     "hide": "never",
     "save": "current",
-    "shell": "system",
+    "shell": {
+      "program": "powershell.exe",
+      "args": ["-NoProfile", "-Command"]
+    },
     "show_summary": true,
     "show_command": true
   }

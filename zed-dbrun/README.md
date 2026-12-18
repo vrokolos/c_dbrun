@@ -6,18 +6,19 @@ Use the `dbrun` CLI with Zed global tasks/keybindings instead.
 
 ## Files
 
-- `zed/tasks.json` — Zed tasks that invoke `dbrun`
+- `zed/tasks.json` — Zed tasks that invoke `node C:\Users\iosif\Dropbox\c_dbrun\out\cli.js` directly (no `dbrun` on PATH needed)
 - `zed/keymap.json` — keybindings for SQL files
 - `zed/install-global.ps1` / `zed/install-global.cmd` — merges into `%APPDATA%\Zed\`
 
 ## Setup (global)
 
-1. Build/install the CLI from the repo root:
+1. Build the CLI from the repo root (also required on every Zed SSH remote):
    ```powershell
+   cd C:\Users\iosif\Dropbox\c_dbrun
    npm install
    npm run compile
-   npm link
    ```
+   `node` must be on PATH in the shell Zed uses.
 2. Create `%USERPROFILE%\.dbrun.json` (or set `DBRUN_CONNECTION`):
    ```json
    {
@@ -46,7 +47,8 @@ CSV/INSERT variants are available from Zed's task picker (`task: spawn`).
 
 ## Notes
 
-- Runs locally where `dbrun` is installed. For Zed SSH remotes, `dbrun` + config must exist on the remote host.
+- Tasks use `powershell.exe -NoProfile -Command` explicitly. This avoids Zed's Windows `cmd.exe` task-quoting bug ([zed#55022](https://github.com/zed-industries/zed/issues/55022)) where `cmd /C "\"node ...\""` tries to run a command literally named `\"node`. Do not switch these tasks back to `cmd.exe`/`shell: system`.
+- Runs locally where `dbrun` is installed. For Zed SSH remotes, the repo (`out\cli.js` + `node_modules`) and `%USERPROFILE%\.dbrun.json` must exist on the remote host.
 - Results appear in Zed's task terminal (status/timing to stderr, result to stdout).
 - Missing `--:PARAM=null` declarations are reported, not auto-inserted. 
 - `kind 3` rewrites the target file with fetched DDL.
