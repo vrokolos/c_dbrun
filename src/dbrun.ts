@@ -249,7 +249,7 @@ export class DBRun {
         let qr = this.FetchQuery(options.fileText, options.eol, options.currentLine, options.currentCol, false);
         let stopwatch = performance.now();
         if (!this.runner) {
-            this.connect(conString);
+            await this.connect(conString);
         }
         if (!this.runner) {
             return output;
