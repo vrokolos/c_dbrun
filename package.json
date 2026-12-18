@@ -17,6 +17,9 @@
     "onLanguage:sql"
   ],
   "main": "./out/extension.js",
+  "bin": {
+    "dbrun": "./out/cli.js"
+  },
   "contributes": {
     "snippets": [ { "language": "sql", "path": "./snippets/sql.json" } ],
     "commands": [
