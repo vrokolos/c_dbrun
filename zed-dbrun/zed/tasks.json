@@ -1,8 +1,8 @@
 [
   {
     "label": "dbrun: run current query",
-    "command": "dbrun",
-    "args": ["--kind", "1", "--line", "$ZED_ROW", "--file", "$ZED_FILE"],
+    "command": "node",
+    "args": ["C:\\Users\\iosif\\Dropbox\\c_dbrun\\out\\cli.js", "--kind", "1", "--line", "$ZED_ROW", "--file", "$ZED_FILE"],
     "cwd": "$ZED_DIRNAME",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
@@ -15,8 +15,8 @@
   },
   {
     "label": "dbrun: run file",
-    "command": "dbrun",
-    "args": ["--kind", "0", "--file", "$ZED_FILE"],
+    "command": "node",
+    "args": ["C:\\Users\\iosif\\Dropbox\\c_dbrun\\out\\cli.js", "--kind", "0", "--file", "$ZED_FILE"],
     "cwd": "$ZED_DIRNAME",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
@@ -29,8 +29,8 @@
   },
   {
     "label": "dbrun: describe object",
-    "command": "dbrun",
-    "args": ["--kind", "2", "--line", "$ZED_ROW", "--col", "$ZED_COLUMN", "--file", "$ZED_FILE"],
+    "command": "node",
+    "args": ["C:\\Users\\iosif\\Dropbox\\c_dbrun\\out\\cli.js", "--kind", "2", "--line", "$ZED_ROW", "--col", "$ZED_COLUMN", "--file", "$ZED_FILE"],
     "cwd": "$ZED_DIRNAME",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
@@ -43,8 +43,8 @@
   },
   {
     "label": "dbrun: reload object from DB",
-    "command": "dbrun",
-    "args": ["--kind", "3", "--file", "$ZED_FILE"],
+    "command": "node",
+    "args": ["C:\\Users\\iosif\\Dropbox\\c_dbrun\\out\\cli.js", "--kind", "3", "--file", "$ZED_FILE"],
     "cwd": "$ZED_DIRNAME",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
@@ -57,8 +57,8 @@
   },
   {
     "label": "dbrun: run current query (CSV)",
-    "command": "dbrun",
-    "args": ["--kind", "1", "--line", "$ZED_ROW", "--file", "$ZED_FILE", "--format", "csv"],
+    "command": "node",
+    "args": ["C:\\Users\\iosif\\Dropbox\\c_dbrun\\out\\cli.js", "--kind", "1", "--line", "$ZED_ROW", "--file", "$ZED_FILE", "--format", "csv"],
     "cwd": "$ZED_DIRNAME",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
@@ -71,8 +71,8 @@
   },
   {
     "label": "dbrun: run current query (INSERT statements)",
-    "command": "dbrun",
-    "args": ["--kind", "1", "--line", "$ZED_ROW", "--file", "$ZED_FILE", "--format", "insert"],
+    "command": "node",
+    "args": ["C:\\Users\\iosif\\Dropbox\\c_dbrun\\out\\cli.js", "--kind", "1", "--line", "$ZED_ROW", "--file", "$ZED_FILE", "--format", "insert"],
     "cwd": "$ZED_DIRNAME",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
