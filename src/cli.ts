@@ -26,6 +26,23 @@ type Config = {
     rowLimit?: number;
 };
 
+const NO_COLOR = process.env.NO_COLOR !== undefined || process.env.DBRUN_NO_COLOR !== undefined;
+const C = {
+    bold: NO_COLOR ? "" : "\x1b[1m",
+    cyan: NO_COLOR ? "" : "\x1b[36m",
+    green: NO_COLOR ? "" : "\x1b[32m",
+    yellow: NO_COLOR ? "" : "\x1b[33m",
+    reset: NO_COLOR ? "" : "\x1b[0m",
+};
+
+function colorizeStatus(text: string): string {
+    if (NO_COLOR) return text;
+    return text
+        .replace(/^dbrun(?=[\s:])/, `${C.bold}${C.cyan}dbrun${C.reset}`)
+        .replace(/rows: \[\d+\/\d+\]/, `${C.green}$&${C.reset}`)
+        .replace(/time: \d+ ms/, `${C.yellow}$&${C.reset}`);
+}
+
 function printHelp(): void {
     const text = `dbrun - run SQL from the command line (Zed/terminal friendly)
 
@@ -215,7 +232,7 @@ async function main(): Promise<void> {
     const db = new DBRun();
     db.extraLog = (data: any) => {
         // Route status/timing to stderr so stdout stays clean for result piping.
-        console.error(String(data));
+        console.error(colorizeStatus(String(data)));
     };
 
     const options = new DbRunOptions();

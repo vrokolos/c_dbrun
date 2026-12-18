@@ -196,7 +196,7 @@ export class DBRun {
             var table = new Table({
                 chars: { 'top-mid': '', 'bottom-mid': '', "mid-mid": '', "middle": '' },
                 head: headCols.map(s => s.head),
-                style: { head: [], border: [], compact: true },
+                style: { head: ['bold', 'cyan'], border: ['gray'], compact: true },
                 wordWrap: false
             });
             for (let j of js) {

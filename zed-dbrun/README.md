@@ -47,8 +47,9 @@ CSV/INSERT variants are available from Zed's task picker (`task: spawn`).
 
 ## Notes
 
-- Tasks use `powershell.exe -NoProfile -Command` explicitly. This avoids Zed's Windows `cmd.exe` task-quoting bug ([zed#55022](https://github.com/zed-industries/zed/issues/55022)) where `cmd /C "\"node ...\""` tries to run a command literally named `\"node`. Do not switch these tasks back to `cmd.exe`/`shell: system`.
+- Tasks use `powershell.exe -NoProfile` explicitly (Zed adds its own `-C`). This avoids Zed's Windows `cmd.exe` task-quoting bug ([zed#55022](https://github.com/zed-industries/zed/issues/55022)) where `cmd /C "\"node ...\""` tries to run a command literally named `\"node`. Do not switch these tasks back to `cmd.exe`/`shell: system`.
 - Runs locally where `dbrun` is installed. For Zed SSH remotes, the repo (`out\cli.js` + `node_modules`) and `%USERPROFILE%\.dbrun.json` must exist on the remote host.
-- Results appear in Zed's task terminal (status/timing to stderr, result to stdout).
+- Results appear in Zed's task terminal (status/timing to stderr, result to stdout). Zed's task summary/command banner is disabled via `show_summary: false` / `show_command: false`.
+- Output uses ANSI colors (bold cyan status label, green row count, yellow timing, cyan table header, gray borders). Set `NO_COLOR` or `DBRUN_NO_COLOR` to disable.
 - Missing `--:PARAM=null` declarations are reported, not auto-inserted. 
 - `kind 3` rewrites the target file with fetched DDL.
