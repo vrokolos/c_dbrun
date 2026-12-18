@@ -1,0 +1,12 @@
+[
+  {
+    "context": "Editor && extension == sql",
+    "bindings": {
+      "ctrl-enter": ["task::Spawn", { "task_name": "dbrun: run current query" }],
+      "ctrl-shift-enter": ["task::Spawn", { "task_name": "dbrun: run current query" }],
+      "f9": ["task::Spawn", { "task_name": "dbrun: run file" }],
+      "f4": ["task::Spawn", { "task_name": "dbrun: describe object" }],
+      "ctrl-shift-r": ["task::Spawn", { "task_name": "dbrun: reload object from DB" }]
+    }
+  }
+]
